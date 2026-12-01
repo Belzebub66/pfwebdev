@@ -53,6 +53,12 @@ In order to ensure that the Laravel community is welcoming to all, please review
 
 If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
 
+## Módulos de presupuestos y metas
+
+Ejecuta `php artisan migrate` para crear las tablas de presupuestos, metas y abonos. Los módulos están disponibles en `/presupuestos` y `/metas`; ambas rutas requieren autenticación y cada registro queda asociado al usuario autenticado. Como el login todavía no está implementado, las pantallas se habilitarán cuando se integre ese módulo.
+
+Cada presupuesto limita una categoría de gasto por mes y usuario. Su barra muestra el consumo de transacciones de gasto del mismo mes: verde por debajo de 70%, amarillo desde 70% y rojo desde 90%. Las metas acumulan abonos y muestran el capital reunido frente al monto objetivo.
+
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).

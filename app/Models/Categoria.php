@@ -25,4 +25,9 @@ class Categoria extends Model
     {
         return $this->hasMany(Transaccion::class, 'categoria_id');
     }
+
+    public function presupuestos(): HasMany
+    {
+        return $this->hasMany(Presupueto::class, 'categoria_id');
+    }
 }
