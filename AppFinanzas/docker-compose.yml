@@ -1,0 +1,23 @@
+# Base de datos MariaDB para FinanzApp.
+# Levantar:  docker compose up -d      Apagar:  docker compose down
+# Los datos se conservan en el volumen "finanzas-data".
+services:
+  mariadb:
+    image: mariadb:11
+    container_name: finanzas-db
+    restart: unless-stopped
+    environment:
+      MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: "yes"
+      MARIADB_DATABASE: finanzas
+    ports:
+      - "3306:3306"
+    volumes:
+      - finanzas-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  finanzas-data:
