@@ -1,7 +1,35 @@
 <?php
 
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\InicioController;
+use App\Http\Controllers\PerfilController;
+use App\Http\Controllers\ReporteController;
+use App\Http\Middleware\NoCache;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
+// ---- Solo para quien NO ha iniciado sesión ----
+Route::middleware(['guest', NoCache::class])->group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->name('login.post');
+    Route::get('/registro', [AuthController::class, 'showRegistro'])->name('registro');
+    Route::post('/registro', [AuthController::class, 'registro'])->name('registro.post');
+});
+
+// ---- Todo lo demás exige haber iniciado sesión ----
+Route::middleware(['auth', NoCache::class])->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    // Inicio, perfil y reportes (Integrante 1)
+    Route::get('/', [InicioController::class, 'index'])->name('inicio');
+    Route::get('/perfil', [PerfilController::class, 'edit'])->name('perfil.edit');
+    Route::put('/perfil', [PerfilController::class, 'update'])->name('perfil.update');
+    Route::put('/perfil/password', [PerfilController::class, 'password'])->name('perfil.password');
+    Route::get('/reportes', [ReporteController::class, 'index'])->name('reportes.index');
+
+    // Transacciones y categorías (Integrante 2): agregar aquí sus rutas
+    // Route::resource('transacciones', TransaccionController::class);
+
+    // Presupuestos y metas (Integrante 3): agregar aquí sus rutas
+    // Route::resource('presupuestos', PresupuestoController::class);
+    // Route::resource('metas', MetaController::class);
 });
