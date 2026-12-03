@@ -46,3 +46,14 @@ Este documento explica cómo levantar el proyecto en la computadora de cada inte
   `tipo` (`ingreso` o `gasto`), `monto`, `fecha_hora`, `descripcion`; y la tabla `categorias` con `nombre`.
   Si usan otros nombres, avisen para ajustar `app/Services/ResumenFinanciero.php`.
 - Siempre consulten desde el usuario autenticado (`$request->user()`) para que nadie vea datos ajenos.
+
+## Transacciones y estado de cuenta
+- **Transacciones** (`/transacciones`): alta, edición y baja de ingresos y gastos, con filtros por fecha, tipo y categoría y paginación.
+  Cada usuario solo ve y modifica lo suyo (`TransaccionPolicy`: otro usuario recibe 403).
+- **Estado de cuenta** (`/estado-de-cuenta`): saldo inicial, abonos (ingresos), cargos (gastos), saldo corrido y saldo final del periodo.
+  Se puede imprimir y descargar en CSV.
+- Tablas: `categorias` (`nombre`, `tipo`) y `transacciones` (`user_id`, `categoria_id`, `tipo`, `monto`, `fecha_hora`, `descripcion`).
+- Datos de demostración: `php artisan db:seed` crea las categorías y el usuario
+  `demo@finanzapp.test` / `demo12345` con seis meses de movimientos.
+- Si Integrante 2 sube su propia versión de estas tablas, conservar una sola migración por tabla
+  (borrar la duplicada) y revisar que `tipo` use los textos `ingreso` y `gasto`.
