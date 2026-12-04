@@ -6,6 +6,15 @@
     <h1 class="h3">Hola, {{ $usuario->name }}</h1>
     <p class="text-muted">Resumen de {{ $mes }}</p>
 
+    <div class="d-flex flex-wrap gap-2 mb-3">
+        @if (Route::has('transacciones.create'))
+            <a href="{{ route('transacciones.create') }}" class="btn btn-primary">Nueva transacción</a>
+        @endif
+        @if (Route::has('estado.index'))
+            <a href="{{ route('estado.index') }}" class="btn btn-outline-primary">Estado de cuenta</a>
+        @endif
+    </div>
+
     @unless ($disponible)
         <div class="alert alert-info">
             El módulo de transacciones todavía no está disponible. Cuando se integre, aquí verás tu balance del mes.

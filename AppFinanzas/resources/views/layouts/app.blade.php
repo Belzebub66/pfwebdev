@@ -8,7 +8,7 @@
 </head>
 <body class="bg-light">
 
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark d-print-none">
         <div class="container">
             <a class="navbar-brand" href="{{ route('inicio') }}">FinanzApp</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
@@ -23,6 +23,9 @@
                     {{-- Los módulos de los demás integrantes aparecen cuando existen sus rutas --}}
                     @if (Route::has('transacciones.index'))
                         <a class="nav-link {{ request()->routeIs('transacciones.*') ? 'active' : '' }}" href="{{ route('transacciones.index') }}">Transacciones</a>
+                    @endif
+                    @if (Route::has('estado.index'))
+                        <a class="nav-link {{ request()->routeIs('estado.*') ? 'active' : '' }}" href="{{ route('estado.index') }}">Estado de cuenta</a>
                     @endif
                     @if (Route::has('presupuestos.index'))
                         <a class="nav-link {{ request()->routeIs('presupuestos.*') ? 'active' : '' }}" href="{{ route('presupuestos.index') }}">Presupuestos</a>
