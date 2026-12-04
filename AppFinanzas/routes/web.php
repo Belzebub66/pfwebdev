@@ -1,9 +1,11 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\EstadoCuentaController;
 use App\Http\Controllers\InicioController;
 use App\Http\Controllers\PerfilController;
 use App\Http\Controllers\ReporteController;
+use App\Http\Controllers\TransaccionController;
 use App\Http\Middleware\NoCache;
 use Illuminate\Support\Facades\Route;
 
@@ -26,8 +28,13 @@ Route::middleware(['auth', NoCache::class])->group(function () {
     Route::put('/perfil/password', [PerfilController::class, 'password'])->name('perfil.password');
     Route::get('/reportes', [ReporteController::class, 'index'])->name('reportes.index');
 
-    // Transacciones y categorías (Integrante 2): agregar aquí sus rutas
-    // Route::resource('transacciones', TransaccionController::class);
+    // Transacciones y estado de cuenta
+    // (el parámetro se llama "transaccion": Laravel singularizaría "transacciones" mal por sí solo)
+    Route::resource('transacciones', TransaccionController::class)
+        ->except('show')
+        ->parameters(['transacciones' => 'transaccion']);
+    Route::get('/estado-de-cuenta', [EstadoCuentaController::class, 'index'])->name('estado.index');
+    Route::get('/estado-de-cuenta/exportar', [EstadoCuentaController::class, 'exportar'])->name('estado.exportar');
 
     // Presupuestos y metas (Integrante 3): agregar aquí sus rutas
     // Route::resource('presupuestos', PresupuestoController::class);
