@@ -38,4 +38,14 @@ class User extends Authenticatable
     {
         return $this->hasMany(Transaccion::class);
     }
+
+    public function presupuestos(): HasMany
+    {
+        return $this->hasMany(Presupuesto::class);
+    }
+
+    public function metas(): HasMany
+    {
+        return $this->hasMany(Meta::class);
+    }
 }

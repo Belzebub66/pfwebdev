@@ -9,6 +9,9 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // Categorías predeterminadas + usuario de demostración con movimientos.
-        $this->call(DemoFinanzasSeeder::class);
+        $this->call([
+            DemoFinanzasSeeder::class,
+            PresupuestosMetasSeeder::class,
+        ]);
     }
 }

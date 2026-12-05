@@ -38,10 +38,18 @@ Este documento explica cómo levantar el proyecto en la computadora de cada inte
 - Inicio con el balance del mes y los últimos movimientos.
 - Reportes: resumen mensual, gráfica de pastel por categoría y gráfica de líneas de 6 meses.
 
-## Para Integrante 2 y 3
-- Agreguen sus rutas dentro del grupo `auth` de `routes/web.php` (hay comentarios con el lugar).
-- Los enlaces del menú (Transacciones, Presupuestos, Metas) aparecen solos cuando existan las rutas
-  `transacciones.index`, `presupuestos.index` y `metas.index`.
+## Presupuestos y metas
+- **Presupuestos** (`/presupuestos`): define un límite mensual por categoría de gasto, consulta otros meses y compara el gasto del usuario con su límite. La barra es verde por debajo de 70%, amarilla desde 70% y roja desde 90%.
+- **Metas** (`/metas`): define nombre, monto objetivo y fecha límite; registra abonos y consulta el capital acumulado y el porcentaje de avance.
+- Las tablas `presupuestos`, `metas` y `abonos_metas` se crean con `php artisan migrate`. Cada presupuesto es único por usuario, categoría y mes; los abonos se eliminan al borrar la meta.
+- Ambos módulos ya están dentro del grupo `auth` y usan las rutas protegidas por `NoCache`. El menú muestra sus enlaces cuando existen las rutas `presupuestos.index` y `metas.index`.
+- `php artisan db:seed` también carga un presupuesto y una meta de demostración para `demo@finanzapp.test`.
+
+## Integración de transacciones y reportes
+- Las rutas de cada módulo deben permanecer dentro del grupo autenticado de `routes/web.php`.
+- Reportes e Inicio leen la tabla `transacciones` con estas columnas: `user_id`, `categoria_id`,
+  `tipo` (`ingreso` o `gasto`), `monto`, `fecha_hora`, `descripcion`; y la tabla `categorias` con `nombre`.
+- Siempre consulten desde el usuario autenticado (`$request->user()`) para que nadie vea datos ajenos.
 - Reportes e Inicio leen la tabla `transacciones` con estas columnas: `user_id`, `categoria_id`,
   `tipo` (`ingreso` o `gasto`), `monto`, `fecha_hora`, `descripcion`; y la tabla `categorias` con `nombre`.
   Si usan otros nombres, avisen para ajustar `app/Services/ResumenFinanciero.php`.
@@ -55,5 +63,3 @@ Este documento explica cómo levantar el proyecto en la computadora de cada inte
 - Tablas: `categorias` (`nombre`, `tipo`) y `transacciones` (`user_id`, `categoria_id`, `tipo`, `monto`, `fecha_hora`, `descripcion`).
 - Datos de demostración: `php artisan db:seed` crea las categorías y el usuario
   `demo@finanzapp.test` / `demo12345` con seis meses de movimientos.
-- Si Integrante 2 sube su propia versión de estas tablas, conservar una sola migración por tabla
-  (borrar la duplicada) y revisar que `tipo` use los textos `ingreso` y `gasto`.

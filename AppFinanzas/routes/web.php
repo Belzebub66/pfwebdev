@@ -3,7 +3,9 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\EstadoCuentaController;
 use App\Http\Controllers\InicioController;
+use App\Http\Controllers\MetaController;
 use App\Http\Controllers\PerfilController;
+use App\Http\Controllers\PresupuestoController;
 use App\Http\Controllers\ReporteController;
 use App\Http\Controllers\TransaccionController;
 use App\Http\Middleware\NoCache;
@@ -36,7 +38,12 @@ Route::middleware(['auth', NoCache::class])->group(function () {
     Route::get('/estado-de-cuenta', [EstadoCuentaController::class, 'index'])->name('estado.index');
     Route::get('/estado-de-cuenta/exportar', [EstadoCuentaController::class, 'exportar'])->name('estado.exportar');
 
-    // Presupuestos y metas (Integrante 3): agregar aquí sus rutas
-    // Route::resource('presupuestos', PresupuestoController::class);
-    // Route::resource('metas', MetaController::class);
+    Route::resource('presupuestos', PresupuestoController::class)
+        ->only(['index', 'store', 'update', 'destroy']);
+
+    Route::resource('metas', MetaController::class)
+        ->only(['index', 'store', 'update', 'destroy']);
+
+    Route::post('/metas/{meta}/abonos', [MetaController::class, 'abonar'])
+        ->name('metas.abonos.store');
 });
